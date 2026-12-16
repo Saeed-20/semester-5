@@ -114,6 +114,34 @@ plt.tight_layout()
 plt.show()
 
 # =================================
+# ACTIVITY 1: MORPHOLOGICAL TRANSFORMATIONS
+# =================================
+
+_, binary = cv2.threshold(gray, 127, 255, cv2.THRESH_BINARY)
+kernel = np.ones((5, 5), np.uint8)
+
+erosion = cv2.erode(binary, kernel, iterations=1)
+dilation = cv2.dilate(binary, kernel, iterations=1)
+opening = cv2.morphologyEx(binary, cv2.MORPH_OPEN, kernel)
+closing = cv2.morphologyEx(binary, cv2.MORPH_CLOSE, kernel)
+gradient = cv2.morphologyEx(binary, cv2.MORPH_GRADIENT, kernel)
+
+morph_images = [binary, erosion, dilation, opening, closing, gradient]
+morph_titles = [
+    "Binary", "Erosion", "Dilation",
+    "Opening", "Closing", "Morphological Gradient"
+]
+
+plt.figure(figsize=(14, 8))
+for i in range(6):
+    plt.subplot(2, 3, i + 1)
+    plt.imshow(morph_images[i], cmap="gray")
+    plt.title(morph_titles[i])
+    plt.axis("off")
+plt.tight_layout()
+plt.show()
+
+# =================================
 # ACTIVITY 2: SINGLE TEMPLATE MATCHING
 # =================================
 
