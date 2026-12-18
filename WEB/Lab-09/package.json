@@ -1,0 +1,12 @@
+{
+  "name": "lab-09-express",
+  "version": "1.0.0",
+  "description": "lab-09-express",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
