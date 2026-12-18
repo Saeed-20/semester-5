@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 05 - Tailwind Responsive Catalogue</title>
+<script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-gray-100 text-gray-900">
+<!-- Lab Task 1 note: Tailwind version needed 0 custom CSS lines; Bootstrap version (bootstrap.html) also 0 custom lines but more component classes to remember. -->
+<header class="bg-blue-700 text-white"><div class="max-w-6xl mx-auto flex items-center justify-between p-4">
+<strong class="text-lg">Tech Store</strong>
+<nav class="hidden md:flex gap-6"><a href="#">Home</a><a href="#catalogue">Products</a><a href="bootstrap.html">Bootstrap Version</a></nav>
+<div class="flex gap-2"><a href="#catalogue" class="hidden md:inline bg-white text-blue-700 font-bold px-4 py-2 rounded-full">Shop Now</a>
+<button id="menuBtn" class="md:hidden bg-blue-800 px-3 py-2 rounded" aria-label="Toggle menu">Menu</button></div></div>
+<nav id="mobileMenu" class="hidden md:hidden px-4 pb-4 flex flex-col gap-2"><a href="#">Home</a><a href="#catalogue">Products</a><a href="bootstrap.html">Bootstrap Version</a></nav>
+</header>
+<main id="catalogue" class="max-w-6xl mx-auto p-4 grid md:grid-cols-[220px_1fr] gap-6">
+<div><button id="filtersBtn" class="md:hidden bg-blue-600 text-white px-4 py-2 rounded-full mb-3">Filters</button>
+<aside id="filters" class="hidden md:block bg-white rounded-xl shadow p-4">
+<h2 class="font-bold mb-3">Categories</h2>
+<div class="flex flex-col gap-2">
+<button data-cat="All" class="text-left hover:text-blue-700">All</button>
+<button data-cat="Accessories" class="text-left hover:text-blue-700">Accessories</button>
+<button data-cat="Audio" class="text-left hover:text-blue-700">Audio</button>
+<button data-cat="Electronics" class="text-left hover:text-blue-700">Electronics</button>
+</div></aside></div>
+<section><h1 class="text-2xl font-bold mb-4">Product Catalogue</h1>
+<div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div></section>
+</main>
+<script>
+const products=[
+{name:'Wireless Mouse',price:2500,category:'Accessories'},{name:'Mechanical Keyboard',price:8500,category:'Accessories'},
+{name:'USB-C Hub',price:4200,category:'Accessories'},{name:'Headphones',price:15000,category:'Audio'},
+{name:'Webcam HD',price:6500,category:'Electronics'},{name:'Laptop Stand',price:3500,category:'Accessories'}];
+function render(list){document.getElementById('grid').innerHTML=list.map(p=>
+`<article class="bg-white rounded-xl shadow p-4"><img class="w-full h-36 object-cover rounded" src="https://picsum.photos/seed/${encodeURIComponent(p.name)}/500/300" alt="${p.name}">
+<h3 class="font-bold mt-3">${p.name}</h3><p class="text-sm text-gray-500">${p.category}</p>
+<p class="font-semibold">PKR ${p.price.toLocaleString()}</p>
+<button class="mt-2 bg-blue-600 text-white px-4 py-2 rounded-full">Add to Cart</button></article>`).join('')||'<p>No products match.</p>';}
+render(products);
+document.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>{
+ const c=b.dataset.cat; render(c==='All'?products:products.filter(p=>p.category===c));}));
+document.getElementById('filtersBtn').addEventListener('click',()=>document.getElementById('filters').classList.toggle('hidden'));
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('hidden'));
+</script>
+</body></html>
