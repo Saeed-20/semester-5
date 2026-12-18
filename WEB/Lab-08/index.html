@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 08 - jQuery, AJAX and JSON</title>
+<style>body{font-family:Arial,sans-serif;max-width:900px;margin:32px auto;padding:0 20px;line-height:1.6}
+.error{color:#b91c1c}.ok{color:#047857}input,textarea{display:block;margin:4px 0 12px;padding:8px;width:100%;max-width:440px}
+button{background:#2563eb;color:#fff;border:0;border-radius:999px;padding:9px 20px;cursor:pointer}
+.box{background:#eff6ff;border-radius:12px;padding:16px;margin:12px 0}</style>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script></head><body>
+<h1>Lab 08: jQuery, AJAX and JSON</h1>
+
+<section><h2>Activity 1: jQuery Events and DOM</h2>
+<button id="toggleBtn" type="button">Toggle Box</button>
+<div id="demoBox" class="box">Click the button to hide/show me. Hover changes my colour.</div></section>
+
+<section><h2>Activity 2: jQuery Validation</h2>
+<form id="simpleForm"><label>Name <input id="simpleName"></label>
+<p class="error" id="simpleError"></p><button type="submit">Check</button></form></section>
+
+<section><h2>Activity 3: Display a JSON Object</h2><div id="jsonOut" class="box"></div></section>
+
+<section><h2>Activities 4-5 + Lab Task 2: AJAX Posts with Filter</h2>
+<input id="postSearch" type="search" placeholder="Filter posts by title...">
+<p id="postsStatus">Loading posts...</p><ul id="postsList"></ul></section>
+
+<section><h2>Activity 6 + Lab Task 1: Product Upload via AJAX</h2>
+<form id="productForm">
+<label>Product name <input id="pName"></label>
+<label>Price (PKR) <input id="pPrice" type="number" step="0.01"></label>
+<label>Description <textarea id="pDesc" rows="3"></textarea></label>
+<p class="error" id="productError"></p><p class="ok" id="productOk"></p>
+<button type="submit">Upload Product</button></form></section>
+
+<section><h2>Lab Task 3: Weather Lookup</h2>
+<input id="city" placeholder="Enter a city, e.g. Islamabad">
+<button id="weatherBtn" type="button">Get Weather</button>
+<div id="weatherOut" class="box">Weather will appear here.</div></section>
+
+<script src="app.js"></script>
+</body></html>
