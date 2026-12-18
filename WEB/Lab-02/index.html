@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 02 - HTML5 Forms and Semantic Elements</title></head><body>
+<header><h1>Lab 02: Forms and Semantics</h1>
+<nav><a href="#identity">Identity Form</a> | <a href="registration.html">Registration</a> | <a href="profile.html">Profile</a></nav></header>
+<main>
+<section id="identity"><h2>Activity 1: Identity Form</h2>
+<form action="#" method="get">
+<p><label>Full name <input type="text" name="name" required placeholder="Your name"></label></p>
+<p><label>Email <input type="email" name="email" required placeholder="you@example.com"></label></p>
+<p><label>Age <input type="number" name="age" min="16" max="80" required></label></p>
+<p><label>Date of birth <input type="date" name="dob" required></label></p>
+<p><label>Phone <input type="tel" name="phone" pattern="[0-9+ -]{10,15}" placeholder="+92 300 0000000"></label></p>
+<p>Gender:
+<label><input type="radio" name="gender" value="male"> Male</label>
+<label><input type="radio" name="gender" value="female"> Female</label></p>
+<p><label>City <select name="city"><option>Attock</option><option>Islamabad</option><option>Lahore</option><option>Karachi</option></select></label></p>
+<p><label>About yourself<br><textarea name="about" rows="4" cols="40"></textarea></label></p>
+<p><label><input type="checkbox" name="agree" required> I agree to the terms</label></p>
+<button type="submit">Submit</button> <button type="reset">Reset</button>
+</form></section>
+<article><h2>Activity 3: Semantic Layout</h2>
+<p>This page uses <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>aside</code> and <code>footer</code>.</p>
+<figure><img src="https://picsum.photos/seed/lab02/560/260" alt="Students working on laptops" width="560" height="260">
+<figcaption>Students practising HTML5 forms.</figcaption></figure>
+<details><summary>What is a semantic element?</summary><p>An element that describes its meaning, such as article or nav.</p></details>
+<p>Course progress: <progress value="70" max="100">70%</progress></p>
+<p>Skill level: <meter value="0.8">80%</meter></p>
+</article>
+<aside><h3>Quick Links</h3><ul><li><a href="registration.html">Registration form</a></li><li><a href="profile.html">Semantic profile</a></li></ul></aside>
+</main>
+<footer><p>Lab 02 - Web Technologies</p></footer>
+</body></html>
