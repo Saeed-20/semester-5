@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 07 - Form Validation and Regex</title>
+<style>body{font-family:Arial,sans-serif;max-width:860px;margin:32px auto;padding:0 20px;line-height:1.6}
+.error{color:#b91c1c;font-size:.9rem}.ok{color:#047857}input,select{display:block;margin:4px 0 12px;padding:8px;width:100%;max-width:420px}
+button{background:#2563eb;color:#fff;border:0;border-radius:999px;padding:9px 20px;cursor:pointer}button:disabled{background:#9ca3af}
+li{margin:6px 0}</style></head><body>
+<h1>Lab 07: Validation, Regex, Promises and Fetch</h1>
+
+<section><h2>Activity 1: Dynamic Topic List (delegated events)</h2>
+<input id="topicInput" placeholder="Add a topic"><button id="addTopic" type="button">Add Topic</button>
+<ul id="topicList"></ul></section>
+
+<section><h2>Activity 2: Regex Checks</h2>
+<input id="regexInput" placeholder="Type an email to test"><p id="regexResult"></p></section>
+
+<section><h2>Activity 3 + Lab Task 1: Workshop Registration</h2>
+<form id="workshopForm" novalidate>
+<label>Full name <input name="name" required></label><span class="error" data-for="name"></span>
+<label>Email <input name="email" type="email" required></label><span class="error" data-for="email"></span>
+<label>Password <input name="password" type="password" required></label><span class="error" data-for="password"></span>
+<label>Confirm password <input name="confirm" type="password" required></label><span class="error" data-for="confirm"></span>
+<label>Programme <select name="programme"><option>BSCS</option><option>BSSE</option></select></label>
+<label>Topic tags (comma or semicolon separated) <input name="tags" placeholder="html, css; javascript"></label>
+<button type="submit">Register</button><p id="formStatus"></p>
+</form>
+<h3>Review List</h3><ul id="reviewList"></ul></section>
+
+<section><h2>Activity 4: Promise Sequencing</h2><p id="promiseOut">Running...</p></section>
+
+<section><h2>Activity 5 + Lab Task 2: Course Registration (Fetch)</h2>
+<p id="courseStatus">Loading courses and settings...</p><ul id="courseList"></ul>
+<button id="postBtn" type="button" disabled>Submit Registration (POST)</button>
+<p id="postStatus"></p></section>
+
+<script src="app.js"></script>
+</body></html>
